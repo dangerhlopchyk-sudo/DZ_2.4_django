@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Товари{% endblock %}
+
+{% block content %}
+  <p>Усього товарів: <strong>{{ total }}</strong></p>
+
+  <div>
+    Поповнити склад:
+    {% for n in (1, 5, 10) %}
+      <form class="inline" method="post" action="{{ url_for('main.replenish', count=n) }}">
+        <button type="submit">+{{ n }}</button>
+      </form>
+    {% endfor %}
+  </div>
+
+  {% if products %}
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Назва</th><th>Тип</th><th>Бренд</th><th>Матеріал</th><th>Ціна</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in products %}
+          <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.instrument_type }}</td>
+            <td>{{ p.brand }}</td>
+            <td>{{ p.material }}</td>
+            <td>{{ "%.2f"|format(p.price) }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Склад порожній</p>
+  {% endif %}
+{% endblock %}
